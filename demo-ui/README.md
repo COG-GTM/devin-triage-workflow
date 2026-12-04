@@ -35,6 +35,8 @@ TARGET_REPO=https://github.com/your-org/your-repo
 
 ## Local Development
 
+Requires Node.js 20.9 or later (Next.js 16).
+
 ```bash
 npm install
 npm run dev
@@ -55,6 +57,11 @@ curl -X POST http://localhost:3000/api/trigger-devin \
     "alertName": "test-alert",
     "severity": 1,
     "description": "Test alert",
-    "logs": "Error: Test error"
+    "logs": "Error: Test error",
+    "file": "src/app.ts",
+    "line": 1
   }'
+
+# Without the "file" field the endpoint returns
+# {"success":false,"error":"Cannot read properties of undefined (reading 'split')"}
 ```

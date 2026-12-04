@@ -141,10 +141,10 @@ Deploy this endpoint to Azure Functions with these environment variables:
 ```bash
 curl -X POST https://your-endpoint-url/api/trigger-devin \
   -H "Content-Type: application/json" \
-  -d '{"alertName":"test","severity":1,"description":"Test alert"}'
+  -d '{"alertName":"test","severity":1,"description":"Test alert","file":"src/app.ts","line":1}'
 ```
 
-You should receive a response with a Devin session URL.
+You should receive `{"success":true,"session_id":"...","url":"https://app.devin.ai/sessions/..."}`. Keep the `file` field: the reference endpoint needs it, and without it the request returns `{"success":false,"error":"Cannot read properties of undefined (reading 'split')"}` instead of creating a session. If `DEVIN_API_KEY` is not set, the endpoint returns `{"success":false,"error":"DEVIN_API_KEY not configured", ...}` with a placeholder `demo_...` URL.
 
 ---
 
@@ -349,13 +349,15 @@ await redis.set(alertKey, 'processing', 'EX', 300);
 
 ## 🧪 Demo UI
 
-The included demo UI simulates both Azure Monitor and Elastic alert experiences:
+The included demo UI simulates both Azure Monitor and Elastic alert experiences. It needs **Node.js 20.9 or later** (Next.js 16; `npm run dev` exits on Node 18, the default `nodejs` package on Ubuntu 24.04):
 
 ```bash
 cd demo-ui
 npm install
 npm run dev
 ```
+
+Then open [http://localhost:3000](http://localhost:3000) (the incident knowledge base is at `/incidents`). The demo pages are simulated and need no API key.
 
 **Features:**
 - Azure Monitor replica with Action Groups and Alert Rules UI
